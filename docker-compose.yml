@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Ollama service for AI models
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mapping_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    restart: unless-stopped
+    
+  # Mapping Tables Automation Tool
+  mapping-tool:
+    build: .
+    container_name: mapping_automation
+    depends_on:
+      - ollama
+    volumes:
+      - ./examples:/app/examples
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    command: tail -f /dev/null  # Keep container running
+    
+volumes:
+  ollama_data:

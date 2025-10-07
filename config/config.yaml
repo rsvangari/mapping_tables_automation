@@ -1,0 +1,85 @@
+# Mapping Tables Automation Tool Configuration
+
+# Excel parsing configuration
+excel:
+  # Column header mappings for flexible parsing
+  column_mappings:
+    source_table: 
+      - "source_table"
+      - "source table"
+      - "from_table"
+      - "source"
+      - "src_table"
+    target_table:
+      - "target_table"
+      - "target table"
+      - "to_table"
+      - "target"
+      - "dest_table"
+    source_column:
+      - "source_column"
+      - "source column"
+      - "from_column"
+      - "source_field"
+      - "src_column"
+    target_column:
+      - "target_column"
+      - "target column"
+      - "to_column"
+      - "target_field"
+      - "dest_column"
+    data_type:
+      - "data_type"
+      - "datatype"
+      - "type"
+      - "data type"
+      - "column_type"
+    transformation:
+      - "transformation"
+      - "transform"
+      - "logic"
+      - "business_logic"
+      - "mapping_logic"
+    business_rule:
+      - "business_rule"
+      - "business rule"
+      - "rule"
+      - "validation"
+      - "constraint"
+    join_condition:
+      - "join_condition"
+      - "join condition"
+      - "join"
+      - "relationship"
+      - "join_logic"
+    filter_condition:
+      - "filter_condition"
+      - "filter condition"
+      - "filter"
+      - "where"
+      - "where_clause"
+
+# Ollama AI configuration
+ollama:
+  base_url: "http://localhost:11434"
+  timeout: 300  # 5 minutes
+  max_retries: 3
+  retry_delay: 2  # seconds
+  
+  # Generation parameters
+  temperature: 0.1  # Lower for more deterministic output
+  top_p: 0.9
+  max_tokens: 4000
+
+# SQL generation configuration
+sql_generation:
+  include_comments: true
+  validate_syntax: true
+  optimize_for_performance: true
+  sql_dialect: "standard"  # standard, mysql, postgresql, oracle, sqlserver
+  output_format: "sql"     # sql, view, procedure
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: null  # null for auto-generated filename
